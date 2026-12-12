@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ college.name }} | {{ college.tagline }}</title>
+<meta name="description" content="Official website of {{ college.name }} - {{ college.approval }}, {{ college.accreditation }}. B.E., B.Tech., MBA admissions open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body data-gemini="{{ '1' if gemini_enabled else '0' }}">
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="topbar">
+  <span>📍 {{ contact.address }}</span>
+  <span class="topbar-right">
+    <a href="tel:{{ contact.admissions_phone }}">📞 Admissions: {{ contact.admissions_phone }}</a>
+    <a href="mailto:{{ contact.email }}">✉️ {{ contact.email }}</a>
+  </span>
+</div>
+<header class="header" id="header">
+  <a class="logo" href="#home">
+    <span class="logo-badge">🎓</span>
+    <span><strong>{{ college.short_name }}</strong><small>{{ college.name }}</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#about">About</a><a href="#courses">Courses</a><a href="#admissions">Admissions</a>
+    <a href="#placements">Placements</a><a href="#facilities">Facilities</a><a href="#events">Events</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn-ghost" href="#courses">Explore Courses</a>
+    <a class="btn btn-primary" href="#apply">Apply Now →</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div><div class="hero-overlay"></div>
+  <div class="hero-content" data-reveal="up">
+    <span class="pill">● Admissions Open 2026-27 &nbsp;•&nbsp; {{ college.accreditation }}</span>
+    <h1>{{ college.tagline.split('.')[0] }}.<br><span class="grad">{{ college.tagline.split('.')[1] if '.' in college.tagline[25:] else 'Lead the Future.' }}</span></h1>
+    <p>{{ college.name }} — {{ college.established }} years of engineering excellence. {{ college.affiliation }}, {{ college.approval }}. Industry-driven labs, 94% placements and a campus built for innovators.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary btn-lg" href="#apply">🚀 Apply for Admission</a>
+      <a class="btn btn-glass btn-lg" href="#courses">Browse Courses ↓</a>
+    </div>
+    <div class="hero-badges">
+      {% for h in college.highlights[:4] %}<span>✓ {{ h }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="hero-card" data-reveal="left">
+    <h3>🎯 Highest Package</h3><strong class="big">{{ placements.highest_package }}</strong>
+    <p>Batch of 2025 • Amazon, Microsoft & Zoho among recruiters</p>
+    <hr>
+    <div class="mini-stats">
+      <span><strong>94%</strong> Placements</span><span><strong>₹6.8 LPA</strong> Average</span><span><strong>240+</strong> Partners</span>
+    </div>
+    <a class="btn btn-primary btn-block" href="#placements">View Placements</a>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll down">⌄</a>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<section class="stats-band">
+  {% for s in college.stats %}
+  <div class="stat" data-reveal="up"><strong><span class="counter" data-target="{{ s.value }}">0</span>{{ s.suffix }}</strong><span>{{ s.label }}</span></div>
+  {% endfor %}
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section" id="about">
+  <div class="container grid-2">
+    <div data-reveal="right">
+      <span class="eyebrow">Welcome to {{ college.short_name }}</span>
+      <h2>Engineering education built for the <span class="grad">real world</span></h2>
+      <p>Since {{ college.established }}, {{ college.name }} has shaped 18,500+ engineers who lead teams at top product, core and startup companies. Our curriculum blends Anna University rigour with industry projects, certifications and internships from the first year.</p>
+      <ul class="check-list">
+        <li><strong>Industry-integrated curriculum</strong> — co-designed with Zoho, TCS & Freshworks mentors</li>
+        <li><strong>1 : 16 faculty-student ratio</strong> with 120+ Ph.D. faculty and active research cells</li>
+        <li><strong>Startup & Innovation Cell</strong> — incubation, patents and seed funding up to ₹5 lakh</li>
+        <li><strong>Global exposure</strong> — semester exchange, international conferences & MoUs</li>
+      </ul>
+      <div class="about-actions"><a class="btn btn-primary" href="#facilities">Explore Campus</a><button class="btn btn-outline" id="askBotBtn">💬 Ask the Assistant</button></div>
+    </div>
+    <div class="about-visual" data-reveal="left">
+      <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop" alt="AMS College campus building" loading="lazy">
+      <div class="float-card fc1">🏆 <strong>NAAC 'A'</strong><span>Accredited Institution</span></div>
+      <div class="float-card fc2">🚀 <strong>120+ Startups</strong><span>Incubated on campus</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ COURSES ══════════ -->
+<section class="section alt" id="courses">
+  <div class="container">
+    <div class="section-head" data-reveal="up">
+      <span class="eyebrow">Academics</span><h2>Programmes & <span class="grad">Courses</span></h2>
+      <p>8 departments • 840 seats • Live seat availability for AY 2026-27</p>
+    </div>
+    <div class="course-filters" data-reveal="up" role="tablist">
+      <button class="chip active" data-filter="all">All Programmes</button>
+      <button class="chip" data-filter="tech">B.E. / B.Tech.</button>
+      <button class="chip" data-filter="pg">PG (MBA / M.E.)</button>
+      <button class="chip" data-filter="available">Seats Available</button>
+    </div>
+    <div class="cards-grid" id="courseGrid">
+      {% for c in courses %}
+      <article class="course-card reveal" data-cat="{{ 'pg' if c.degree in ['MBA','M.E.'] else 'tech' }}" data-seats="{{ c.seats_left }}">
+        <div class="course-top {{ c.color }}"><span class="course-icon">{{ c.icon }}</span><span class="course-code">{{ c.code }}</span>
+          <span class="seats {% if c.seats_left < 20 %}low{% endif %}">{{ c.seats_left }} seats left</span></div>
+        <div class="course-body">
+          <h3>{{ c.degree }} — {{ c.name }}</h3><p>{{ c.desc }}</p>
+          <div class="course-meta"><span>🕐 {{ c.duration }}</span><span>👥 Intake: {{ c.intake }}</span></div>
+          <p class="careers"><strong>Careers:</strong> {{ c.careers }}</p>
+          <div class="seat-bar"><span style="--w:{{ ((c.intake-c.seats_left)/c.intake*100)|round|int }}%"></span></div>
+          <div class="course-actions"><a class="btn btn-primary btn-sm apply-course" href="#apply" data-course="{{ c.degree }} - {{ c.name }}">Apply Now</a>
+          <button class="btn btn-outline btn-sm ask-course" data-course="{{ c.name }}">Ask AI 💬</button></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ADMISSIONS ══════════ -->
+<section class="section" id="admissions">
+  <div class="container">
+    <div class="section-head" data-reveal="up"><span class="eyebrow">Admissions 2026-27</span>
+      <h2>Your journey to <span class="grad">AMSCE</span> in 6 simple steps</h2>
+      <p>Eligibility: Class 12 (Physics, Chemistry, Maths) with minimum 50% • TNEA counselling or management quota</p></div>
+    <div class="steps-grid">
+      {% for s in steps %}
+      <div class="step-card reveal"><span class="step-num">{{ '%02d'|format(loop.index) }}</span><h3>{{ s.title }}</h3><p>{{ s.desc }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="grid-2 admissions-bottom">
+      <div class="panel" data-reveal="right">
+        <h3>💰 Fee Structure</h3>
+        <table class="fee-table">{% for k,v in fees.items() %}<tr><td>{{ k }}</td><strong></strong><td>{{ v }}</td></tr>{% endfor %}</table>
+        <p class="note">✓ Easy installments &nbsp;•&nbsp; ✓ Education-loan assistance &nbsp;•&nbsp; ✓ No hidden charges</p>
+      </div>
+      <div class="panel scholarship" data-reveal="left">
+        <h3>🎓 Scholarships up to 100%</h3>
+        <ul class="check-list">
+          <li><strong>Merit scholarships</strong> — up to 100% tuition waiver for toppers</li>
+          <li><strong>Government scholarships</strong> — SC / ST / BC / MBC schemes</li>
+          <li><strong>First-graduate & sports</strong> scholarships</li>
+          <li><strong>Alumni-sponsored</strong> support for deserving students</li>
+        </ul>
+        <a class="btn btn-primary" href="#apply">Check My Eligibility →</a>
+      </div>
+    </div>
+    <div class="dates-strip reveal">
+      <span>📅 <strong>Important dates:</strong></span><span>Applications open — <b>Now</b></span><span>TNEA counselling — <b>Jul 2026</b></span>
+      <span>Management quota closes — <b>31 Aug 2026</b></span><span>Classes begin — <b>17 Aug 2026</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ APPLY ══════════ -->
+<section class="section alt apply-section" id="apply">
+  <div class="container grid-2">
+    <div data-reveal="right">
+      <span class="eyebrow">Apply Now</span><h2>Start your application in <span class="grad">2 minutes</span></h2>
+      <p>Fill this form and our admissions team will call you within 2 working days to guide you through counselling, scholarships and hostel options.</p>
+      <div class="contact-quick">
+        <div>📞 <strong>{{ contact.admissions_phone }}</strong><span>Admissions helpline</span></div>
+        <div>✉️ <strong>{{ contact.email }}</strong><span>We reply within 1 working day</span></div>
+        <div>🕐 <strong>{{ contact.timings }}</strong><span>Admissions office hours</span></div>
+      </div>
+      <img class="apply-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Students collaborating on campus" loading="lazy">
+    </div>
+    <form class="apply-form reveal" id="applyForm" data-reveal="left" novalidate>
+      <h3>Admission Enquiry Form <span class="form-tag">AY 2026-27</span></h3>
+      <label>Full Name *<input name="name" required placeholder="e.g. Anitha R" autocomplete="name"></label>
+      <div class="form-row">
+        <label>Email *<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+        <label>Phone (10-digit) *<input name="phone" required inputmode="tel" placeholder="9876543210" autocomplete="tel"></label>
+      </div>
+      <label>Select Course *
+        <select name="course" id="courseSelect" required><option value="">— Choose a programme —</option>
+        {% for c in courses %}<option value="{{ c.degree }} - {{ c.name }}">{{ c.degree }} - {{ c.name }}</option>{% endfor %}
+        <option>Other / Not decided yet</option></select></label>
+      <label>Message (optional)<textarea name="message" rows="3" placeholder="Questions about fees, hostel, scholarships…"></textarea></label>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" id="applyBtn">Submit Application →</button>
+      <p class="form-note">By submitting, you agree to be contacted about admissions. No spam, ever.</p>
+      <div class="form-result" id="formResult" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ PLACEMENTS ══════════ -->
+<section class="section dark" id="placements">
+  <div class="container">
+    <div class="section-head light" data-reveal="up"><span class="eyebrow">Careers & Placements</span>
+      <h2>94% placed. <span class="grad">₹42 LPA</span> highest package.</h2>
+      <p>Training from Year 1 — aptitude, coding, communication and mock interviews with industry mentors.</p></div>
+    <div class="placement-stats">
+      <div class="pstat reveal"><strong>{{ placements.highest_package }}</strong><span>Highest Package</span></div>
+      <div class="pstat reveal"><strong>{{ placements.average_package }}</strong><span>Average Package</span></div>
+      <div class="pstat reveal"><strong>{{ placements.median_package }}</strong><span>Median Package</span></div>
+      <div class="pstat reveal"><strong>{{ placements.offers_2025 }}</strong><span>Offers • Batch 2025</span></div>
+    </div>
+    <p class="recruiters-label" data-reveal="up">Our recruiters</p>
+    <div class="marquee" data-reveal="up"><div class="marquee-track">
+      {% for r in placements.recruiters %}<span>{{ r }}</span>{% endfor %}{% for r in placements.recruiters %}<span>{{ r }}</span>{% endfor %}
+    </div></div>
+    <div class="testimonial" id="testimonial" data-reveal="up">
+      <div class="t-slide">
+        <p class="t-text" id="tText"></p><div class="t-person"><span class="avatar" id="tAvatar"></span>
+        <span><strong id="tName"></strong><small id="tCourse"></small></span></div>
+      </div>
+      <div class="t-dots" id="tDots"></div>
+    </div>
+    <script>window.TESTIMONIALS = {{ testimonials|tojson }};</script>
+  </div>
+</section>
+
+<!-- ══════════ FACILITIES ══════════ -->
+<section class="section" id="facilities">
+  <div class="container">
+    <div class="section-head" data-reveal="up"><span class="eyebrow">Campus Life</span><h2>World-class facilities, <span class="grad">48-acre campus</span></h2></div>
+    <div class="cards-grid facilities-grid">
+      {% for icon,title,desc in facilities %}
+      <div class="facility-card reveal"><span class="f-icon">{{ icon }}</span><h3>{{ title }}</h3><p>{{ desc }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EVENTS + FAQ ══════════ -->
+<section class="section alt" id="events">
+  <div class="container grid-2">
+    <div>
+      <span class="eyebrow">Upcoming</span><h2 class="left-h2">Events & <span class="grad">News</span></h2>
+      {% for e in events %}
+      <div class="event-card reveal"><div class="event-date"><strong>{{ e.day }}</strong><small>{{ e.month }}</small></div>
+        <div><h3>{{ e.title }}</h3><p>{{ e.desc }}</p></div><a href="#apply" class="event-link">Register →</a></div>
+      {% endfor %}
+    </div>
+    <div>
+      <span class="eyebrow">FAQ</span><h2 class="left-h2">Questions? <span class="grad">Answered.</span></h2>
+      <div class="faq-list">
+        {% for q,a in faqs %}
+        <div class="faq-item reveal"><button class="faq-q">{{ q }}<span>+</span></button><div class="faq-a"><p>{{ a }}</p></div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA + CONTACT ══════════ -->
+<section class="cta-band" data-reveal="up">
+  <h2>Your future starts at AMSCE 🎓</h2><p>Admissions for AY 2026-27 are open. 226 seats remaining across all programmes.</p>
+  <div><a class="btn btn-light btn-lg" href="#apply">Apply Now</a><a class="btn btn-glass btn-lg" href="tel:{{ contact.admissions_phone }}">📞 {{ contact.admissions_phone }}</a></div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head" data-reveal="up"><span class="eyebrow">Get in touch</span><h2>Visit our <span class="grad">campus</span></h2></div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">📍<h3>Address</h3><p>{{ contact.address }}</p></div>
+      <div class="contact-card reveal">📞<h3>Phone</h3><p>Admissions: {{ contact.admissions_phone }}<br>Office: {{ contact.phone }}</p></div>
+      <div class="contact-card reveal">✉️<h3>Email</h3><p>{{ contact.email }}<br>{{ college.info_email }}</p></div>
+      <div class="contact-card reveal">🕐<h3>Timings</h3><p>{{ contact.timings }}<br>Library till 9:00 PM</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="logo light"><span class="logo-badge">🎓</span><span><strong>{{ college.short_name }}</strong><small>{{ college.name }}</small></span></div>
+      <p>{{ college.tagline }}<br>{{ college.affiliation }} • {{ college.approval }} • {{ college.accreditation }}</p></div>
+    <div><h4>Quick Links</h4><a href="#about">About Us</a><a href="#courses">Courses</a><a href="#admissions">Admissions</a><a href="#placements">Placements</a></div>
+    <div><h4>Popular Courses</h4>{% for c in courses[:5] %}<a href="#courses">{{ c.degree }} {{ c.name }}</a>{% endfor %}</div>
+    <div><h4>Contact</h4><p>{{ contact.address }}<br>📞 {{ contact.admissions_phone }}<br>✉️ {{ contact.email }}</p></div>
+  </div>
+  <div class="footer-bottom">© 2026 {{ college.name }}. All rights reserved. • Est. {{ college.established }} • Made with pride in Tamil Nadu 🇮🇳</div>
+</footer>
+
+<a class="back-top" id="backTop" href="#home" aria-label="Back to top">↑</a>
+
+<!-- ══════════ CHATBOT WIDGET ══════════ -->
+<button class="chat-fab" id="chatFab" aria-label="Open college assistant chat">
+  <span class="chat-fab-icon" id="chatFabIcon">💬</span><span class="chat-fab-dot"></span><span class="chat-fab-label">Ask AMS</span>
+</button>
+<div class="chat-panel" id="chatPanel" aria-hidden="true">
+  <div class="chat-head">
+    <img class="chat-avatar" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232563eb'/><text x='50' y='66' font-size='44' text-anchor='middle'>🎓</text></svg>" alt="">
+    <div><strong>AMS Assistant</strong><small id="chatStatus">● Online — replies instantly</small></div>
+    <button id="chatClose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips">
+    <button>🎓 Admission process</button><button>💰 Fees & scholarships</button>
+    <button>📚 Courses & seats</button><button>💼 Placements</button><button>🏠 Hostel info</button>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" placeholder="Ask about courses, fees, admissions…" autocomplete="off" maxlength="500">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+  <p class="chat-foot">{{ college.short_name }} Assistant • For personal counselling call {{ contact.admissions_phone }}</p>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>
